@@ -1,0 +1,45 @@
+schema_version: 1
+
+context:
+  version: "0.9.7"
+
+package:
+  name: pybars3
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/pybars3/pybars3-${{ version }}.tar.gz
+  sha256: 6ac847e905e53b9c5b936af112c910475e27bf767f79f4528c16f9af1ec0e252
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - pymeta3 >=0.5.1
+
+tests:
+  - python:
+      imports:
+        - pybars
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/wbond/pybars3
+  summary: Handlebars.js templating for Python
+  license: LGPL-3.0-only
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - dbast
